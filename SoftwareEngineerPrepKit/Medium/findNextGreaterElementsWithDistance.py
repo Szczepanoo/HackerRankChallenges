@@ -1,20 +1,17 @@
 def findNextGreaterElementsWithDistance(readings):
-    output = []
+    n = len(readings)
+    result = [[-1, -1] for _ in range(n)]
     
-    for a in range(len(readings)):
-        offset = 0
-        i = 0
-        for char in readings[a:]:
-            if char > readings[a]:
-                output.append([char,offset])
-                break
-            if i == len(readings[a:]) - 1:
-                output.append([-1,-1])
-                break
-            i += 1
-            offset += 1
-
-    return output
+    stack = [] 
+    
+    for i in range(n):
+        while stack and readings[i] > readings[stack[-1]]:
+            idx = stack.pop()
+            result[idx] = [readings[i], i - idx]
+        
+        stack.append(i)
+    
+    return result
 
 
 def run_tests():
@@ -121,5 +118,3 @@ def run_tests():
     print(f"Failed: {failed}")
 
 run_tests()
-
-print(findNextGreaterElementsWithDistance([2,2,3]))
